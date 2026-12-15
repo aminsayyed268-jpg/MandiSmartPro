@@ -192,4 +192,20 @@ function renderRokad(){const sd=document.getElementById('fDate').value,tb=docume
   };
 })();
 </script>
+  <script>
+(function(){
+  // १. कोड चोरी व Right-Click / View-Source वर बंदी
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('keydown', e => {
+    if(e.key === 'F12' || (e.ctrlKey && ['u','U','s','S','i','I','j','J'].includes(e.key))){
+      e.preventDefault();
+    }
+  });
+
+  // २. स्क्रीनच्या तळाशी कायमस्वरूपी कॉपीराइट शिक्का
+  if(!document.getElementById('cpBadge')){
+    document.body.insertAdjacentHTML('beforeend', '<div id="cpBadge" style="text-align:center;font-size:10.5px;color:#64748b;padding:8px 4px 16px;font-weight:700">© 2026 MandiSmartPro™ | Developed by Amin Sayyed (Nashik) • All Rights Reserved</div>');
+  }
+})();
+  </script>
   
