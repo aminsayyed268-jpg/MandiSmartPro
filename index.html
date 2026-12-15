@@ -114,7 +114,9 @@ function renderKPatti(){const n=document.getElementById('selK').value,box=docume
 function addRokad(){const t=document.getElementById('rType').value,p=document.getElementById('rParty').value.trim()||'कॅश',a=+document.getElementById('rAmt').value||0,nt=document.getElementById('rNote').value.trim()||'-',d=document.getElementById('fDate').value||today;if(a<=0){alert('योग्य रक्कम टाका!');return;}rokad.unshift({d,t,p,a,nt});saveAll();['rParty','rAmt','rNote'].forEach(id=>document.getElementById(id).value='');renderRokad();}
 function delRokad(i){if(confirm('नोंद काढायची का?')){rokad.splice(i,1);saveAll();renderRokad();}}
 function renderRokad(){const sd=document.getElementById('fDate').value,tb=document.getElementById('rBody');tb.innerHTML='';let jm=0,nv=0;rokad.forEach((r,i)=>{if(sd&&r.d!==sd)return;r.t==='jama'?jm+=r.a:nv+=r.a;tb.innerHTML+='<tr><td><b>'+r.p+'</b><br><small>'+r.nt+'</small></td><td style="color:'+(r.t==='jama'?'#157347':'#dc2626')+';font-weight:800">'+(r.t==='jama'?'जमा':'नावे')+'</td><td><b>₹'+r.a.toLocaleString('en-IN')+'</b></td><td><button class="bs" style="background:#dc2626" onclick="delRokad('+i+')">🗑️</button></td></tr>';});if(!tb.inner
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   <script>
+       </script>
+<script>
+  <script>
 (function(){
   const bTab=document.getElementById('tab-backup');
   if(!bTab||document.getElementById('tallyCrossCard'))return;
